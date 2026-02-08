@@ -27,15 +27,16 @@
       </li>
     </ul>
 
-    <!-- CTA Button -->
-    <button class="cta-button">About</button>
+    <!-- Install Button and CTA -->
+    <div class="button-container">
+      <InstallButton />
+      <button class="cta-button">About</button>
+    </div>
   </nav>
 </template>
 
-<script>
-export default {
-  name: 'NavBar'
-}
+<script setup>
+import InstallButton from './InstallButton.vue'
 </script>
 
 <style scoped>
@@ -164,6 +165,13 @@ export default {
   width: 100%;
 }
 
+/* Button Container */
+.button-container {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
 /* CTA Button */
 .cta-button {
   background: var(--primary-dark);
@@ -226,6 +234,10 @@ export default {
     font-size: 1rem;
     gap: 0.4rem;
   }
+
+  .button-container {
+    gap: 0.6rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -261,6 +273,22 @@ export default {
   .cta-button {
     padding: 0.5rem 1.2rem;
     font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .button-container {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+    order: 4;
+    margin-top: 0.8rem;
+  }
+
+  .cta-button {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
   }
 }
 

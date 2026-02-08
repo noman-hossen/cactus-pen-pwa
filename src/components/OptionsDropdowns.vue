@@ -2,49 +2,60 @@
   <div class="options-dropdowns">
     <!-- Controls Row - Side by side like wireframe -->
     <div class="controls-row">
-      <select 
-        v-model="store.contentType"
-        class="dropdown"
-      >
-        <option value="">Content Type</option>
-        <option value="paragraph">Paragraph</option>
-        <option value="essay">Essay</option>
-        <option value="letter">Letter</option>
-        <option value="summary">Summary</option>
-        <option value="report">Report</option>
-      </select>
+      <div class="dropdown-group">
+        <label for="content-type" class="dropdown-label">Content Type</label>
+        <select 
+          v-model="store.contentType"
+          id="content-type"
+          class="dropdown"
+        >
+          <option value="">Select content type</option>
+          <option value="paragraph">Paragraph</option>
+          <option value="essay">Essay</option>
+          <option value="letter">Letter</option>
+          <option value="summary">Summary</option>
+          <option value="report">Report</option>
+        </select>
+      </div>
 
-      <select 
-        v-model="store.tone"
-        class="dropdown"
-      >
-        <option value="">Tone</option>
-        <option value="academic">Academic</option>
-        <option value="casual">Casual</option>
-        <option value="professional">Professional</option>
-        <option value="creative">Creative</option>
-        <option value="persuasive">Persuasive</option>
-        <option value="formal">Formal</option>
-      </select>
+      <div class="dropdown-group">
+        <label for="tone" class="dropdown-label">Tone</label>
+        <select 
+          v-model="store.tone"
+          id="tone"
+          class="dropdown"
+        >
+          <option value="">Select tone</option>
+          <option value="academic">Academic</option>
+          <option value="casual">Casual</option>
+          <option value="professional">Professional</option>
+          <option value="creative">Creative</option>
+          <option value="persuasive">Persuasive</option>
+          <option value="formal">Formal</option>
+        </select>
+      </div>
 
-      <select 
-        v-model="store.difficulty"
-        class="dropdown"
-      >
-        <option value="">Difficulty</option>
-        <option value="easy">Easy</option>
-        <option value="medium">Medium</option>
-        <option value="hard">Hard</option>
-      </select>
+      <div class="dropdown-group">
+        <label for="difficulty" class="dropdown-label">Difficulty</label>
+        <select 
+          v-model="store.difficulty"
+          id="difficulty"
+          class="dropdown"
+        >
+          <option value="">Select difficulty</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
     </div>
     
     <!-- Word Count Slider (below dropdowns) -->
     <div class="slider-group">
-      <div class="slider-header">
-        <span>Word Count: {{ store.wordCount }} words</span>
-      </div>
+      <label for="word-slider" class="slider-header">Word Count: {{ store.wordCount }} words</label>
       <input 
         v-model="store.wordCount"
+        id="word-slider"
         type="range"
         min="50"
         max="1000"
@@ -78,6 +89,18 @@ const store = useGeneratorStore()
   grid-template-columns: 1fr 1fr 1fr;
   gap: 10px;
   margin-bottom: 20px;
+}
+
+.dropdown-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-label {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 14px;
+  margin-bottom: 5px;
 }
 
 .dropdown {

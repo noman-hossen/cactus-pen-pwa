@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /dev-dist/
+
+Sitemap: https://example.com/sitemap.xml

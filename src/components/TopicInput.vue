@@ -1,5 +1,6 @@
 <template>
   <div class="topic-input">
+    <label for="topic" class="topic-label">Topic</label>
     <input 
       v-model="store.topic"
       id="topic"
@@ -22,6 +23,14 @@ const store = useGeneratorStore()
   margin-bottom: 10px;
 }
 
+.topic-label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 14px;
+}
+
 .topic-input-field {
   width: 100%;
   padding: 12px;
@@ -31,7 +40,6 @@ const store = useGeneratorStore()
   transition: all 0.3s;
   background: var(--white);
   color: var(--text-dark);
-  margin-top: 10px;
 }
 
 .topic-input-field:focus {
